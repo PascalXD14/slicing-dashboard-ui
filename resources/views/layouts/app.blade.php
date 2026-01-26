@@ -58,7 +58,8 @@
                 <div class="mt-6">
                     <p class="text-gray-500 text-xs font-semibold uppercase tracking-wider px-6 mb-3">MENU</p>
                     
-                    <a href="#" class="flex items-center px-6 py-3 mx-2 my-1 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors duration-200">
+                    <a href="{{ route('products.index') }}" 
+                    class="flex items-center px-6 py-3 mx-2 my-1 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors duration-200">
                         <i class="fas fa-box w-6 text-center text-gray-500"></i>
                         <span class="ml-3">Product</span>
                     </a>

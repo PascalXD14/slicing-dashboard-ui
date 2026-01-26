@@ -117,6 +117,46 @@ class DashboardController extends Controller
             ]
         ];
 
-        return view('dashboard.index', compact('cards', 'chartData', 'salesDetails', 'dealsDetails'));
+        $menuItems = [
+            [
+                'name' => 'Dashboard',
+                'route' => 'dashboard',
+                'icon' => 'fas fa-chart-line',
+                'active' => true  // karena ini halaman dashboard
+            ],
+            [
+                'name' => 'Products',
+                'route' => 'products.index',
+                'icon' => 'fas fa-box',
+                'active' => false
+            ],
+            [
+                'name' => 'Favorites',
+                'route' => '#',  // pakai '#' kalau belum ada rutenya
+                'icon' => 'fas fa-heart',
+                'active' => false
+            ],
+            [
+                'name' => 'Inbox',
+                'route' => '#',
+                'icon' => 'fas fa-inbox',
+                'active' => false
+            ],
+            [
+                'name' => 'Order Lists',
+                'route' => '#',
+                'icon' => 'fas fa-list-alt',
+                'active' => false
+            ],
+            [
+                'name' => 'Product Stock',
+                'route' => '#',
+                'icon' => 'fas fa-warehouse',
+                'active' => false
+            ],
+        ];
+
+
+        return view('dashboard.index', compact('cards', 'chartData', 'salesDetails', 'dealsDetails', 'menuItems'));
     }
 }

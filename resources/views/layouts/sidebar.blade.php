@@ -46,16 +46,16 @@
                 </div>
                 <div>
                     <h1 class="text-gray-800 text-xl font-bold">Dashboard</h1>
-                    <p class="text-gray-500 text-xs">Premium Dashboard</p>
                 </div>
             </div>
             
             <div class="p-4">
                 <div class="mb-2">
-                    <a href="{{ route('dashboard') }}" class="flex items-center px-4 py-3 text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors duration-200">
-                        <i class="fas fa-tachometer-alt text-lg w-6"></i>
-                        <span class="ml-3 font-medium">Dashboard</span>
-                        <span class="ml-auto bg-yellow-400 text-xs text-blue-900 px-2 py-1 rounded-full font-bold">PRO</span>
+                    <a href="{{ route('dashboard') }}" 
+                       class="flex items-center px-4 py-3 rounded-lg transition-colors duration-200
+                              {{ request()->routeIs('dashboard') ? 'bg-blue-600 text-white hover:bg-blue-700' : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600' }}">
+                        <i class="fas fa-tachometer-alt text-lg w-6 {{ request()->routeIs('dashboard') ? 'text-white' : 'text-gray-500' }}"></i>
+                        <span class="ml-3 font-medium {{ request()->routeIs('dashboard') ? '' : 'font-normal' }}">Dashboard</span>
                     </a>
                 </div>
                 
@@ -63,8 +63,12 @@
                     <h3 class="text-gray-500 text-xs font-semibold uppercase tracking-wider px-4 mb-3">MENU</h3>
                     
                     <div class="space-y-1">
-                        <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors duration-200">
-                            <i class="fas fa-box text-gray-500 text-lg w-6 group-hover:text-blue-600"></i>
+                        
+                        <!-- INI YANG BENAR -->
+                        <a href="{{ route('products.index') }}" 
+                           class="flex items-center px-4 py-3 rounded-lg transition-colors duration-200
+                                  {{ request()->routeIs('products.*') ? 'bg-blue-600 text-white hover:bg-blue-700' : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600' }}">
+                            <i class="fas fa-box text-lg w-6 {{ request()->routeIs('products.*') ? 'text-white' : 'text-gray-500' }}"></i>
                             <span class="ml-3">Product</span>
                         </a>
                         
@@ -82,11 +86,6 @@
                         <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors duration-200">
                             <i class="fas fa-list text-gray-500 text-lg w-6"></i>
                             <span class="ml-3">Order List</span>
-                        </a>
-                        
-                        <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors duration-200">
-                            <i class="fas fa-warehouse text-gray-500 text-lg w-6"></i>
-                            <span class="ml-3">Product Stock</span>
                         </a>
                     </div>
                 </div>
